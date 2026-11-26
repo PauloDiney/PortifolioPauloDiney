@@ -1,33 +1,53 @@
-import { useState } from 'react'
-import Header from './components/Header'
-import HeroBanner from './components/HeroBanner'
-import Main from './components/Main'
+import { useEffect, useState } from 'react'
+import { initSmoothScroll, getLenis, ScrollTrigger } from './lib/motion'
+import Loader from './components/Loader'
+import Cursor from './components/Cursor'
+import Nav from './components/Nav'
+import Hero from './components/Hero'
+import About from './components/About'
 import Projects from './components/Projects'
-import Habilidades from './components/Habilidades'
-import Contatos from './components/Contatos'
+import Skills from './components/Skills'
+import Contact from './components/Contact'
 import Footer from './components/Footer'
-import './App.css'
-
-
-
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [ready, setReady] = useState(false)
+
+  useEffect(() => {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
+    window.scrollTo(0, 0)
+    return initSmoothScroll()
+  }, [])
+
+  // Trava o scroll enquanto o loader está na tela
+  useEffect(() => {
+    const lenis = getLenis()
+    document.body.classList.toggle('is-loading', !ready)
+    if (ready) {
+      lenis?.start()
+      // Recalcula posições depois que fontes e imagens assentaram
+      document.fonts?.ready.then(() => ScrollTrigger.refresh())
+    } else {
+      lenis?.stop()
+    }
+  }, [ready])
 
   return (
     <>
-      <Header />
-      <HeroBanner />
-      <Main />
-      <Projects />
-      <Habilidades />
-      <Contatos />
+      <Loader onDone={() => setReady(true)} />
+      <Cursor />
+      <Nav />
+      <main>
+        <Hero ready={ready} />
+        <About />
+        <Projects />
+        <Skills />
+        <Contact />
+      </main>
       <Footer />
+      <div className="grain" aria-hidden="true" />
     </>
   )
 }
 
 export default App
-
-
-

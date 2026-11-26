@@ -1,0 +1,64 @@
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: none;
+}
+
+.loader__panel {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0% 0% 0% 0%);
+}
+
+.loader__panel--red {
+  background: var(--red);
+}
+
+.loader__panel--black {
+  background: var(--black);
+  display: grid;
+  place-items: center;
+}
+
+.loader__inner {
+  width: min(560px, 84vw);
+}
+
+.loader__brand {
+  font-size: clamp(1.6rem, 5vw, 3rem);
+  overflow: hidden;
+  display: flex;
+  margin-bottom: 1.4rem;
+}
+
+.loader__brand span {
+  display: inline-block;
+}
+
+.loader__meta {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  margin-bottom: 0.7rem;
+}
+
+.loader__num {
+  color: var(--red);
+}
+
+.loader__bar {
+  height: 2px;
+  background: var(--line);
+}
+
+.loader__bar i {
+  display: block;
+  height: 100%;
+  background: var(--red);
+  transform: scaleX(0);
+  transform-origin: left;
+}

@@ -1,0 +1,323 @@
+.contact {
+  position: relative;
+  z-index: 2;
+  background: var(--black);
+  padding: clamp(80px, 10vw, 140px) 0;
+  overflow: hidden;
+}
+
+.contact__hero {
+  position: relative;
+  margin-bottom: clamp(48px, 7vw, 100px);
+}
+
+.contact__big {
+  display: block;
+  font-size: clamp(2.2rem, 11vw, 15rem);
+  line-height: 1;
+  margin-top: 1.4rem;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.35);
+  background: linear-gradient(90deg, var(--red) 0 50%, transparent 50% 100%);
+  background-size: 200% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.contact__year {
+  position: absolute;
+  right: var(--pad);
+  bottom: -0.6em;
+  font-size: clamp(1.2rem, 3vw, 2.6rem);
+  color: var(--white);
+}
+
+.contact__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(40px, 6vw, 110px);
+  align-items: start;
+}
+
+.contact__me {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  margin-bottom: 2rem;
+}
+
+.contact__avatar {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--red);
+  box-shadow: 0 0 40px var(--red-45);
+}
+
+.contact__lead {
+  font-family: var(--display);
+  font-size: clamp(1rem, 1.6vw, 1.35rem);
+  text-transform: uppercase;
+}
+
+.contact__sub {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.contact__social {
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.contact__social a {
+  position: relative;
+  display: grid;
+  grid-template-columns: 40px minmax(90px, auto) 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 0.4rem;
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+  isolation: isolate;
+  transition: padding 0.5s var(--ease);
+}
+
+.contact__social a::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--red);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.5s var(--ease);
+}
+
+.contact__social a:hover,
+.contact__social a:focus-visible {
+  padding-left: 1rem;
+}
+
+.contact__social a:hover::before,
+.contact__social a:focus-visible::before {
+  transform: scaleY(1);
+}
+
+.contact__icon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 1.05rem;
+}
+
+.contact__net {
+  font-family: var(--display);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+
+.contact__handle {
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.contact__social a:hover .contact__handle {
+  color: var(--white);
+}
+
+.contact__go {
+  transition: transform 0.4s var(--ease);
+}
+
+.contact__social a:hover .contact__go {
+  transform: translate(3px, -3px);
+}
+
+/* Formulário */
+.contact__form {
+  display: grid;
+  gap: 1.6rem;
+  padding: clamp(24px, 3vw, 44px);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.01));
+}
+
+.field {
+  position: relative;
+  border: 0;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--white);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+  padding: 1.4rem 0 0.6rem;
+  resize: vertical;
+  transition: border-color 0.3s;
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--red);
+}
+
+.field > label {
+  position: absolute;
+  left: 0;
+  top: 1.35rem;
+  font-size: 1rem;
+  color: var(--dim);
+  pointer-events: none;
+  transform-origin: left top;
+  transition: transform 0.35s var(--ease), color 0.3s;
+}
+
+.field input:focus + label,
+.field input:not(:placeholder-shown) + label,
+.field textarea:focus + label,
+.field textarea:not(:placeholder-shown) + label {
+  transform: translateY(-1.3rem) scale(0.72);
+  color: var(--red);
+  font-family: var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.field--choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.field--choice legend {
+  width: 100%;
+  margin-bottom: 0.7rem;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.field--choice label {
+  position: relative;
+  padding: 0.6em 1.3em;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.field--choice label:focus-within {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+
+.field--choice label.is-active {
+  background: var(--white);
+  color: var(--black);
+  border-color: var(--white);
+}
+
+.field--choice input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  cursor: pointer;
+}
+
+.contact__submit {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.1rem 1.4rem;
+  background: var(--red);
+  border-radius: 14px;
+  font-family: var(--display);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  overflow: hidden;
+  position: relative;
+  isolation: isolate;
+  transition: transform 0.4s var(--ease);
+}
+
+.contact__submit::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--white);
+  transform: translateX(-101%);
+  transition: transform 0.5s var(--ease);
+}
+
+.contact__submit:hover:not(:disabled) {
+  color: var(--black);
+}
+
+.contact__submit:hover:not(:disabled)::before {
+  transform: none;
+}
+
+.contact__submit i {
+  font-style: normal;
+  transition: transform 0.4s var(--ease);
+}
+
+.contact__submit:hover i {
+  transform: translateX(6px);
+}
+
+.contact__submit:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.contact__status {
+  min-height: 1.4em;
+  font-size: 0.9rem;
+}
+
+.contact__status.is-success {
+  color: #4ade80;
+}
+
+.contact__status.is-error {
+  color: #ff6b74;
+}
+
+@media (max-width: 900px) {
+  .contact__layout {
+    grid-template-columns: 1fr;
+  }
+
+  .contact__social a {
+    grid-template-columns: 40px 1fr auto;
+  }
+
+  .contact__handle {
+    display: none;
+  }
+}
